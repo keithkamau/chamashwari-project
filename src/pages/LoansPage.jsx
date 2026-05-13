@@ -189,7 +189,7 @@ const LoansPage = () => {
           to={`/chama/${chamaId}`}
           className='text-sm font-body text-brand hover:text-primary transition-colors mb-6 inline-flex items-center gap-1'
         >
-          ← Back to Chama
+          &larr; Back to Chama
         </Link>
 
         <h2 className='text-3xl font-display text-primary font-semibold mt-2 mb-1'>
@@ -337,7 +337,7 @@ const LoansPage = () => {
                     <li key={loan.id} className='px-6 py-4'>
                       <div className='flex items-start justify-between gap-4'>
                         <div className='flex items-center gap-3'>
-                          <div className='w-9 h-9 rounded-full bg-brand/10 border border-tint flex items-center justify-center text-brand font-display font-semibold text-sm flex-shrink-0'>
+                          <div className='w-9 h-9 rounded-full bg-brand/10 border border-tint flex items-center justify-center text-brand font-display font-semibold text-sm shrink-0'>
                             {(members[loan.memberId] || loan.memberName)
                               ?.charAt(0)
                               .toUpperCase()}
@@ -360,7 +360,7 @@ const LoansPage = () => {
                           </div>
                         </div>
 
-                        <div className='text-right flex-shrink-0'>
+                        <div className='text-right shrink-0'>
                           <p className='text-primary font-display font-semibold text-sm mb-1'>
                             KES {Number(loan.amount).toLocaleString()}
                           </p>

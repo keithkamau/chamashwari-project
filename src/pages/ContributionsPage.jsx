@@ -152,7 +152,7 @@ const ContributionsPage = () => {
           to={`/chama/${chamaId}`}
           className='text-sm font-body text-brand hover:text-primary transition-colors mb-6 inline-flex items-center gap-1'
         >
-          ← Back to Chama
+          &larr; Back to Chama
         </Link>
 
         <h2 className='text-3xl font-display text-primary font-semibold mt-2 mb-1'>
