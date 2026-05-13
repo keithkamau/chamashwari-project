@@ -4,6 +4,9 @@ import { doc, getDoc } from "firebase/firestore";
 import { db } from "../services/firebase";
 import { useAuth } from "../context/AuthContext";
 import Navbar from "../components/Navbar";
+import contributionIcon from "../assets/contribution-icon.png";
+import loanIcon from "../assets/loan-icon.png";
+import meetingIcon from "../assets/meeting-icon.png";
 
 const ChamaDetailPage = () => {
   const { chamaId } = useParams();
@@ -50,19 +53,19 @@ const ChamaDetailPage = () => {
       label: "Contributions",
       description: "Record and track member contributions",
       path: `/chama/${chamaId}/contributions`,
-      icon: "./assets/contribution-icon.svg",
+      icon: `${contributionIcon}`,
     },
     {
       label: "Loans",
       description: "Manage loan requests and repayments",
       path: `/chama/${chamaId}/loans`,
-      icon: "./assets/loan-icon.svg",
+      icon: `${loanIcon}`,
     },
     {
       label: "Meetings",
       description: "View minutes, schedules and announcements",
       path: `/chama/${chamaId}/meetings`,
-      icon: "./assets/meeting-icon.svg",
+      icon: `${meetingIcon}`,
     },
   ];
 
@@ -129,7 +132,11 @@ const ChamaDetailPage = () => {
               onClick={() => navigate(item.path)}
               className='bg-surface border border-tint rounded-2xl p-6 text-left hover:shadow-md hover:border-brand transition-all duration-200 group'
             >
-              <span className='text-3xl mb-3 block'>{item.icon}</span>
+              <img
+                src={item.icon}
+                alt={item.label}
+                className=' mb-3 block w-20 h-20 mx-auto group-hover:scale-105 transition-transform duration-200'
+              />
               <h4 className='text-primary font-display font-semibold text-lg mb-1 group-hover:text-brand transition-colors'>
                 {item.label}
               </h4>
