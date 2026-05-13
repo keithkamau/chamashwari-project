@@ -50,19 +50,19 @@ const ChamaDetailPage = () => {
       label: "Contributions",
       description: "Record and track member contributions",
       path: `/chama/${chamaId}/contributions`,
-      icon: "💰",
+      icon: "./assets/contribution-icon.svg",
     },
     {
       label: "Loans",
       description: "Manage loan requests and repayments",
       path: `/chama/${chamaId}/loans`,
-      icon: "🤝",
+      icon: "./assets/loan-icon.svg",
     },
     {
       label: "Meetings",
       description: "View minutes, schedules and announcements",
       path: `/chama/${chamaId}/meetings`,
-      icon: "📋",
+      icon: "./assets/meeting-icon.svg",
     },
   ];
 
@@ -76,7 +76,7 @@ const ChamaDetailPage = () => {
           to='/dashboard'
           className='text-sm font-body text-brand hover:text-primary transition-colors mb-6 inline-flex items-center gap-1'
         >
-          ← Back to Dashboard
+          &larr; Back to Dashboard
         </Link>
 
         {/* Header */}
