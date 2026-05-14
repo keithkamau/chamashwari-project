@@ -1,5 +1,5 @@
 import { render, screen, act } from "@testing-library/react";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { MemoryRouter } from "react-router-dom";
 
 jest.mock("firebase/auth", () => ({
   onAuthStateChanged: jest.fn((auth, callback) => {
@@ -36,7 +36,8 @@ jest.mock("firebase/firestore", () => ({
       }),
     }),
   ),
-  addDoc: jest.fn(() => Promise.resolve({ id: "contribution-123" })),
+  addDoc: jest.fn(() => Promise.resolve({ id: "loan-123" })),
+  updateDoc: jest.fn(() => Promise.resolve()),
   getFirestore: jest.fn(),
 }));
 
@@ -57,21 +58,21 @@ jest.mock("../../components/Navbar", () => () => (
 ));
 
 import { AuthProvider } from "../../context/AuthContext";
-import ContributionsPage from "../../pages/ContributionsPage";
+import LoansPage from "../../pages/LoansPage";
 
 const renderPage = async () => {
   await act(async () => {
     render(
       <MemoryRouter>
         <AuthProvider>
-          <ContributionsPage />
+          <LoansPage />
         </AuthProvider>
       </MemoryRouter>,
     );
   });
 };
 
-describe("ContributionsPage", () => {
+describe("LoansPage", () => {
   it("renders the navbar", async () => {
     await renderPage();
     expect(screen.getByTestId("navbar")).toBeInTheDocument();
@@ -79,39 +80,53 @@ describe("ContributionsPage", () => {
 
   it("renders the page heading", async () => {
     await renderPage();
-    expect(screen.getByText(/contributions/i)).toBeInTheDocument();
-  });
-
-  it("renders total collected stat", async () => {
-    await renderPage();
-    expect(screen.getByText(/total collected/i)).toBeInTheDocument();
-  });
-
-  it("renders my contributions stat", async () => {
-    await renderPage();
-    expect(screen.getByText(/my contributions/i)).toBeInTheDocument();
-  });
-
-  it("renders record contribution form", async () => {
-    await renderPage();
-    expect(screen.getByText(/record contribution/i)).toBeInTheDocument();
-  });
-
-  it("renders amount input field", async () => {
-    await renderPage();
-    expect(screen.getByRole("spinbutton")).toBeInTheDocument();
-  });
-
-  it("renders submit button", async () => {
-    await renderPage();
     expect(
-      screen.getByRole("button", { name: /record contribution/i }),
+      screen.getByRole("heading", { name: /^loans$/i }),
     ).toBeInTheDocument();
   });
 
-  it("renders empty state when no contributions", async () => {
+  it("renders total loaned stat", async () => {
     await renderPage();
-    expect(screen.getByText(/no contributions yet/i)).toBeInTheDocument();
+    expect(screen.getByText(/total loaned/i)).toBeInTheDocument();
+  });
+
+  it("renders pending requests stat", async () => {
+    await renderPage();
+    expect(screen.getByText(/pending requests/i)).toBeInTheDocument();
+  });
+
+  it("renders loan request form heading", async () => {
+    await renderPage();
+    expect(
+      screen.getByRole("heading", { name: /request a loan/i }),
+    ).toBeInTheDocument();
+  });
+
+  it("renders amount input", async () => {
+    await renderPage();
+    expect(screen.getByPlaceholderText(/e.g. 5000/i)).toBeInTheDocument();
+  });
+
+  it("renders reason textarea", async () => {
+    await renderPage();
+    expect(screen.getByPlaceholderText(/briefly explain/i)).toBeInTheDocument();
+  });
+
+  it("renders submit request button", async () => {
+    await renderPage();
+    expect(
+      screen.getByRole("button", { name: /submit request/i }),
+    ).toBeInTheDocument();
+  });
+
+  it("renders all filter tab", async () => {
+    await renderPage();
+    expect(screen.getByRole("button", { name: /^all$/i })).toBeInTheDocument();
+  });
+
+  it("renders empty state when no loans", async () => {
+    await renderPage();
+    expect(screen.getByText(/no loans found/i)).toBeInTheDocument();
   });
 
   it("renders back to chama link", async () => {

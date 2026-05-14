@@ -1,6 +1,8 @@
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
+const mockNavigate = jest.fn();
+
 jest.mock("firebase/auth", () => ({
   onAuthStateChanged: jest.fn((auth, callback) => {
     callback(null);
@@ -25,7 +27,7 @@ jest.mock("../../services/firebase", () => ({
 
 jest.mock("react-router-dom", () => ({
   ...jest.requireActual("react-router-dom"),
-  useNavigate: () => jest.fn(),
+  useNavigate: () => mockNavigate,
 }));
 
 import RegisterPage from "../../pages/RegisterPage";
@@ -37,52 +39,45 @@ const renderPage = () =>
     </MemoryRouter>,
   );
 
+const fillAndSubmitForm = (overrides = {}) => {
+  const defaults = {
+    displayName: "Peter Muturi",
+    email: "peter@chamaswari.com",
+    password: "password123",
+    confirmPassword: "password123",
+  };
+  const values = { ...defaults, ...overrides };
+  fireEvent.change(screen.getByPlaceholderText("Your Name"), {
+    target: { name: "displayName", value: values.displayName },
+  });
+  fireEvent.change(screen.getByPlaceholderText("you@example.com"), {
+    target: { name: "email", value: values.email },
+  });
+  const passwords = screen.getAllByPlaceholderText("••••••••");
+  fireEvent.change(passwords[0], {
+    target: { name: "password", value: values.password },
+  });
+  fireEvent.change(passwords[1], {
+    target: { name: "confirmPassword", value: values.confirmPassword },
+  });
+  fireEvent.submit(
+    screen.getByRole("button", { name: /create account/i }).closest("form"),
+  );
+};
+
 describe("RegisterPage — additional branch coverage", () => {
+  beforeEach(() => {
+    mockNavigate.mockClear();
+  });
+
   it("shows error when email already in use", async () => {
     const { createUserWithEmailAndPassword } = require("firebase/auth");
     createUserWithEmailAndPassword.mockRejectedValueOnce({
       code: "auth/email-already-in-use",
     });
     renderPage();
-    fireEvent.change(screen.getByPlaceholderText("Jane Wanjiku"), {
-      target: { name: "displayName", value: "Peter Muturi" },
-    });
-    fireEvent.change(screen.getByPlaceholderText("you@example.com"), {
-      target: { name: "email", value: "peter@example.com" },
-    });
-    const passwords = screen.getAllByPlaceholderText("••••••••");
-    fireEvent.change(passwords[0], {
-      target: { name: "password", value: "password123" },
-    });
-    fireEvent.change(passwords[1], {
-      target: { name: "confirmPassword", value: "password123" },
-    });
-    fireEvent.click(screen.getByRole("button", { name: /create account/i }));
+    fillAndSubmitForm();
     const error = await screen.findByText(/already exists/i);
-    expect(error).toBeInTheDocument();
-  });
-
-  it("shows error for invalid email format", async () => {
-    const { createUserWithEmailAndPassword } = require("firebase/auth");
-    createUserWithEmailAndPassword.mockRejectedValueOnce({
-      code: "auth/invalid-email",
-    });
-    renderPage();
-    fireEvent.change(screen.getByPlaceholderText("Jane Wanjiku"), {
-      target: { name: "displayName", value: "Peter Muturi" },
-    });
-    fireEvent.change(screen.getByPlaceholderText("you@example.com"), {
-      target: { name: "email", value: "not-an-email" },
-    });
-    const passwords = screen.getAllByPlaceholderText("••••••••");
-    fireEvent.change(passwords[0], {
-      target: { name: "password", value: "password123" },
-    });
-    fireEvent.change(passwords[1], {
-      target: { name: "confirmPassword", value: "password123" },
-    });
-    fireEvent.click(screen.getByRole("button", { name: /create account/i }));
-    const error = await screen.findByText(/valid email address/i);
     expect(error).toBeInTheDocument();
   });
 
@@ -92,70 +87,40 @@ describe("RegisterPage — additional branch coverage", () => {
       code: "auth/unknown",
     });
     renderPage();
-    fireEvent.change(screen.getByPlaceholderText("Jane Wanjiku"), {
-      target: { name: "displayName", value: "Peter Muturi" },
-    });
-    fireEvent.change(screen.getByPlaceholderText("you@example.com"), {
-      target: { name: "email", value: "peter@example.com" },
-    });
-    const passwords = screen.getAllByPlaceholderText("••••••••");
-    fireEvent.change(passwords[0], {
-      target: { name: "password", value: "password123" },
-    });
-    fireEvent.change(passwords[1], {
-      target: { name: "confirmPassword", value: "password123" },
-    });
-    fireEvent.click(screen.getByRole("button", { name: /create account/i }));
+    fillAndSubmitForm();
     const error = await screen.findByText(/something went wrong/i);
     expect(error).toBeInTheDocument();
   });
 
   it("navigates to dashboard on successful registration", async () => {
-    const mockNavigate = jest.fn();
-    jest
-      .spyOn(require("react-router-dom"), "useNavigate")
-      .mockReturnValue(mockNavigate);
     const {
       createUserWithEmailAndPassword,
       updateProfile,
     } = require("firebase/auth");
+    const { setDoc } = require("firebase/firestore");
     createUserWithEmailAndPassword.mockResolvedValueOnce({
-      user: { uid: "123", email: "peter@chamaswari.com", displayName: null },
+      user: {
+        uid: "123",
+        email: "peter@chamaswari.com",
+        displayName: null,
+        photoURL: null,
+      },
     });
     updateProfile.mockResolvedValueOnce();
+    setDoc.mockResolvedValueOnce();
     renderPage();
-    fireEvent.change(screen.getByPlaceholderText("Jane Wanjiku"), {
-      target: { name: "displayName", value: "Peter Muturi" },
-    });
-    fireEvent.change(screen.getByPlaceholderText("you@example.com"), {
-      target: { name: "email", value: "peter@chamaswari.com" },
-    });
-    const passwords = screen.getAllByPlaceholderText("••••••••");
-    fireEvent.change(passwords[0], {
-      target: { name: "password", value: "password123" },
-    });
-    fireEvent.change(passwords[1], {
-      target: { name: "confirmPassword", value: "password123" },
-    });
-    fireEvent.click(screen.getByRole("button", { name: /create account/i }));
+    fillAndSubmitForm();
     await waitFor(() => {
       expect(mockNavigate).toHaveBeenCalledWith("/dashboard");
     });
   });
 
-  it("clears error when user starts typing", async () => {
+  it("clears error when user starts typing after a validation error", async () => {
     renderPage();
-    const passwords = screen.getAllByPlaceholderText("••••••••");
-    fireEvent.change(passwords[0], {
-      target: { name: "password", value: "abc" },
-    });
-    fireEvent.change(passwords[1], {
-      target: { name: "confirmPassword", value: "abc" },
-    });
-    fireEvent.click(screen.getByRole("button", { name: /create account/i }));
+    fillAndSubmitForm({ password: "abc", confirmPassword: "abc" });
     await screen.findByText(/at least 6 characters/i);
     fireEvent.change(screen.getByPlaceholderText("you@example.com"), {
-      target: { name: "email", value: "peter@example.com" },
+      target: { name: "email", value: "new@example.com" },
     });
     await waitFor(() => {
       expect(

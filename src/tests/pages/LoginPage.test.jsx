@@ -34,9 +34,7 @@ const renderLoginPage = () => {
 describe("LoginPage", () => {
   it("renders the logo", () => {
     renderLoginPage();
-    expect(
-      screen.getByText(/ChamaShwari/i) || screen.getByText(/Chama/i),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/savings. simplified/i)).toBeInTheDocument();
   });
 
   it("renders email and password fields", () => {

@@ -55,38 +55,41 @@ const renderDashboard = async () => {
 
 describe("DashboardPage", () => {
   it("renders the navbar", async () => {
-  await renderDashboard();
-  expect(screen.getByTestId("navbar")).toBeInTheDocument();
-});
-
-it("renders greeting with user first name", async () => {
-  await renderDashboard();
-  const greeting = await screen.findByText(/good to see you, peter/i);
-  expect(greeting).toBeInTheDocument();
-});
-
-it("renders create chama button", async () => {
-  await renderDashboard();
-  const btn = await screen.findByRole("button", { name: /create chama/i });
-  expect(btn).toBeInTheDocument();
-});
-
-it("renders join via invite code button", async () => {
-  await renderDashboard();
-  const btn = await screen.findByRole("button", { name: /join via invite code/i });
-  expect(btn).toBeInTheDocument();
-});
-
-it("renders empty state when user has no chamas", async () => {
-  await renderDashboard();
-  const empty = await screen.findByText(/no chamas yet/i);
-  expect(empty).toBeInTheDocument();
-});
-
-it("renders create your first chama button in empty state", async () => {
-  await renderDashboard();
-  const btn = await screen.findByRole("button", {
-    name: /create your first chama/i,
+    await renderDashboard();
+    expect(screen.getByTestId("navbar")).toBeInTheDocument();
   });
-  expect(btn).toBeInTheDocument();
+
+  it("renders greeting with user first name", async () => {
+    await renderDashboard();
+    const greeting = await screen.findByText(/good to see you, peter/i);
+    expect(greeting).toBeInTheDocument();
+  });
+
+  it("renders create chama button", async () => {
+    await renderDashboard();
+    const btn = await screen.findByRole("button", { name: /create chama/i });
+    expect(btn).toBeInTheDocument();
+  });
+
+  it("renders join via invite code button", async () => {
+    await renderDashboard();
+    const btn = await screen.findByRole("button", {
+      name: /join via invite code/i,
+    });
+    expect(btn).toBeInTheDocument();
+  });
+
+  it("renders empty state when user has no chamas", async () => {
+    await renderDashboard();
+    const empty = await screen.findByText(/no chamas yet/i);
+    expect(empty).toBeInTheDocument();
+  });
+
+  it("renders create your first chama button in empty state", async () => {
+    await renderDashboard();
+    const btn = await screen.findByRole("button", {
+      name: /create your first chama/i,
+    });
+    expect(btn).toBeInTheDocument();
+  });
 });

@@ -1,0 +1,45 @@
+
+> chamashwari-project@1.0.0 test:coverage
+> jest --coverage --passWithNoTests
+
+PASS src/tests/pages/RegisterPage.extra.test.jsx
+PASS src/tests/components/Navbar.test.jsx
+PASS src/tests/pages/CreateChamaPage.test.jsx
+PASS src/tests/pages/ContributionsPage.test.jsx
+PASS src/tests/pages/LoansPage.test.jsx
+PASS src/tests/pages/LoginPage.extra.test.jsx
+PASS src/tests/pages/LoginPage.test.jsx
+PASS src/tests/pages/JoinChamaPage.test.jsx
+PASS src/tests/pages/DashboardPage.test.jsx
+PASS src/tests/pages/RegisterPage.test.jsx
+PASS src/tests/routes/AppRoutes.test.jsx
+PASS src/tests/auth/AuthContext.test.jsx
+------------------------|---------|----------|---------|---------|----------------------------------------------------------------------
+File                    | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                                    
+------------------------|---------|----------|---------|---------|----------------------------------------------------------------------
+All files               |   51.76 |    34.55 |   40.16 |   53.61 |                                                                      
+ src                    |       0 |      100 |       0 |       0 |                                                                      
+  App.jsx               |       0 |      100 |       0 |       0 | 5-6                                                                  
+ src/components         |   93.75 |       75 |   85.71 |   93.33 |                                                                      
+  Navbar.jsx            |   93.75 |       75 |   85.71 |   93.33 | 97                                                                   
+ src/context            |     100 |      100 |     100 |     100 |                                                                      
+  AuthContext.jsx       |     100 |      100 |     100 |     100 |                                                                      
+ src/pages              |   47.95 |    29.09 |   33.64 |      50 |                                                                      
+  ChamaDetailPage.jsx   |       0 |        0 |       0 |       0 | 11-161                                                               
+  ContributionsPage.jsx |   56.57 |    35.55 |   33.33 |   59.72 | 82-83,88-99,107-108,112-133,138,142-143,283,328-329                  
+  CreateChamaPage.jsx   |   65.51 |    81.81 |   66.66 |   64.28 | 28,41-60,158                                                         
+  DashboardPage.jsx     |   69.23 |    33.33 |   36.36 |      72 | 28,56-82,93                                                          
+  JoinChamaPage.jsx     |   68.96 |       70 |      75 |   67.85 | 38-52,110                                                            
+  LoansPage.jsx         |      49 |    24.19 |   26.92 |   52.68 | 89-90,94-105,113-114,118-155,160-166,171-173,177-178,306-402,423-424 
+  LoginPage.jsx         |   96.77 |    77.77 |     100 |   96.77 | 34                                                                   
+  MeetingsPage.jsx      |       0 |        0 |       0 |       0 | 17-402                                                               
+  RegisterPage.jsx      |   78.04 |    81.25 |   85.71 |   78.04 | 63-71,80-82                                                          
+ src/routes             |     100 |      100 |     100 |     100 |                                                                      
+  AppRoutes.jsx         |     100 |      100 |     100 |     100 |                                                                      
+------------------------|---------|----------|---------|---------|----------------------------------------------------------------------
+
+Test Suites: 12 passed, 12 total
+Tests:       86 passed, 86 total
+Snapshots:   0 total
+Time:        8.304 s
+Ran all test suites.

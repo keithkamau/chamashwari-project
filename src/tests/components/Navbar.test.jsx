@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
 jest.mock("firebase/auth", () => ({
@@ -41,7 +41,7 @@ describe("Navbar", () => {
   it("renders the logo", () => {
     renderNavbar();
     expect(
-      screen.getByText(/ChamaShwari/i) || screen.getByText(/Chama/i),
+      screen.getByRole("link", { name: /chama shwari/i }),
     ).toBeInTheDocument();
   });
 
@@ -76,5 +76,32 @@ describe("Navbar", () => {
     const hamburger = buttons[buttons.length - 1];
     fireEvent.click(hamburger);
     expect(screen.getAllByText(/dashboard/i).length).toBeGreaterThan(1);
+  });
+  it("renders photo avatar when user has a photoURL", async () => {
+    require("firebase/auth").onAuthStateChanged.mockImplementationOnce(
+      (auth, callback) => {
+        callback({
+          uid: "test-uid-123",
+          email: "peter@chamaswari.com",
+          displayName: "Peter Muturi",
+          photoURL: "https://example.com/photo.jpg",
+        });
+        return jest.fn();
+      },
+    );
+    renderNavbar();
+    const avatar = await screen.findByRole("img", { name: /avatar/i });
+    expect(avatar).toBeInTheDocument();
+  });
+
+  it("calls signOut and navigates on sign out click", async () => {
+    const { signOut } = require("firebase/auth");
+    signOut.mockResolvedValueOnce();
+    renderNavbar();
+    const btn = await screen.findByRole("button", { name: /sign out/i });
+    fireEvent.click(btn);
+    await waitFor(() => {
+      expect(signOut).toHaveBeenCalled();
+    });
   });
 });

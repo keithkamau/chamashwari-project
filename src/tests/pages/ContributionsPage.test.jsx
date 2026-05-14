@@ -79,7 +79,9 @@ describe("ContributionsPage", () => {
 
   it("renders the page heading", async () => {
     await renderPage();
-    expect(screen.getByText(/contributions/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /^contributions$/i }),
+    ).toBeInTheDocument();
   });
 
   it("renders total collected stat", async () => {
@@ -94,7 +96,9 @@ describe("ContributionsPage", () => {
 
   it("renders record contribution form", async () => {
     await renderPage();
-    expect(screen.getByText(/record contribution/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /record contribution/i }),
+    ).toBeInTheDocument();
   });
 
   it("renders amount input field", async () => {
